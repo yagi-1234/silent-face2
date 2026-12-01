@@ -19,6 +19,7 @@ export const fetchCodes = async (codeName: string): Promise<CodeView[]> => {
       .from('ct01_code')
       .select('*')
       .eq('code_name', codeName)
+  query = query.order('code_order', { ascending: true })
   const { data: result, error } = await query
   if (error) {
     console.error('Error fetchCodes:', error)
@@ -26,6 +27,18 @@ export const fetchCodes = async (codeName: string): Promise<CodeView[]> => {
   }
   return result
 }
+
+export const mergeCodes = async (newData: CodeView[]): Promise<CodeView[]> => {
+  for (const row of newData) {
+    if (row.edited === 'i') {
+      await insertCode(row)
+    } else if (row.edited === 'u') {
+      await updateCode(row)
+    }
+  }
+  return await fetchCodes(newData[0].code_name || '')
+}
+
 export const insertCode = async (newData: CodeView) => {
   const insertData = copyViewToRecordCode(newData, 'i')
   console.log('insertData:', insertData)
