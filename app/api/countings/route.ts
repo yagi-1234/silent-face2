@@ -5,6 +5,8 @@ import { supabase } from '@/lib/supabaseAdmin'
 export async function GET() {
   console.log('start::coutings')
   await countTableRows('mt11_artists', 'Music', 'Artist Count')
+  await countTableRows('mt21_albums', 'Music', 'Album Count')
+  await countTableRows('mt31_tracks', 'Music', 'Track Count')
   console.log('end::coutings')
   return NextResponse.json({ ok: true })
 }
