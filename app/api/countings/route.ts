@@ -15,8 +15,8 @@ async function countTableRows(tableName: string, countingGroup: string, counting
   try {
     const counting = await fetchTableRows(tableName)
     await insetCountingRow(countingGroup, countingName, counting)
-    await updateLatestFlag(countingName)
     await insertBatchResult(tableName, 100, 'countTableRows success.')
+    await updateLatestFlag(countingName)
   } catch (error) {
     await insertBatchResult(tableName, -100, 'countTableRows failed...')
   }
