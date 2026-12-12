@@ -14,9 +14,9 @@ export async function GET() {
 async function countTableRows(tableName: string, countingGroup: string, countingName: string) {
   try {
     const counting = await fetchTableRows(tableName)
+    await updateLatestFlag(countingName)
     await insetCountingRow(countingGroup, countingName, counting)
     await insertBatchResult(tableName, 100, 'countTableRows success.')
-    await updateLatestFlag(countingName)
   } catch (error) {
     await insertBatchResult(tableName, -100, 'countTableRows failed...')
   }
