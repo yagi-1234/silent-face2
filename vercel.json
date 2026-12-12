@@ -3,6 +3,10 @@
     {
       "path": "/api/backup",
       "schedule": "0 13 * * *"
+    },
+    {
+      "path": "/api/countings",
+      "schedule": "0 14 * * *"
     }
   ]
 }

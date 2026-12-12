@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react'
 import type { NextPage } from 'next'
-import { AlarmClockCheck, BookImage, BookMarked, BookOpenText, BookText, Calendar, Clapperboard, 
+import { AlarmClockCheck, BookImage, BookMarked, BookOpenText, BookText, Calendar, ChartBar, Clapperboard, 
     Database, Disc3, Download, Dumbbell, Gamepad2, Hamburger, Info, Music, MicVocal, NotebookPen,
     SquareLibrary, Tv, ScanHeart, Server, Settings, Users} from 'lucide-react'
 import { useRouter } from 'next/navigation'
@@ -18,6 +18,9 @@ const Page: NextPage = () => {
     await checkUser()
   }
 
+  const handleShowCountings = () => {
+    router.push('/data/countings')
+  }
   const handleShowBatchMonitor = () => {
     router.push('/information/batch')
   }
@@ -38,17 +41,22 @@ const Page: NextPage = () => {
         <div className="flex-1">
           <h2 className="header-title">This is Home</h2>
         </div>
-        <div className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center mr-2">
-          <Server size={20} onClick={handleShowBatchMonitor} />
-        </div>
-        <div className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center mr-2">
-          <Settings size={20} onClick={handleShowReleases} />
-        </div>
-        <div className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center mr-2">
-          <Database size={20} onClick={handleShowMaster} />
-        </div>
-        <div className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center">
-          <Info size={20} onClick={handleShowReleases} />
+        <div className="flex">
+          <div className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center">
+            <ChartBar size={20} onClick={handleShowCountings} />
+          </div>
+          <div className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center mr-2">
+            <Server size={20} onClick={handleShowBatchMonitor} />
+          </div>
+          <div className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center mr-2">
+            <Settings size={20} onClick={handleShowReleases} />
+          </div>
+          <div className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center mr-2">
+            <Database size={20} onClick={handleShowMaster} />
+          </div>
+          <div className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center">
+            <Info size={20} onClick={handleShowReleases} />
+          </div>
         </div>
       </div>
 
