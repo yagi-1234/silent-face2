@@ -43,7 +43,7 @@ async function insetCountingRow(countingGroup: string, countingName: string, cou
         counting_date: new Date(new Date().setHours(0, 0, 0, 0)),
         latest_flag: '1',
         counting: countingValue ?? 0,
-        user_id: 'test_user_id',
+        user_id: '734ea087-c597-4428-87a5-8bdff8a1068e',
         created_at: new Date(),
         updated_at: new Date(),
         updated_count: 0
