@@ -6,6 +6,7 @@ export const fetchCountings = async (): Promise<CountingView[]> => {
   let query = supabase
       .from('ct31_countings')
       .select('*')
+      .eq('latest_flag', '1')
   const { data: result, error } = await query
   if (error) {
     console.error('Error fetchCountings:', error)

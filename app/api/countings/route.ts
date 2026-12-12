@@ -62,7 +62,7 @@ async function updateLatestFlag(countingName: string) {
   const query = supabase
       .from('ct31_countings')
       .update({
-        latest_flag: '1',
+        latest_flag: '0',
       })
       .eq('counting_name', countingName)
   const { data, error } = await query
