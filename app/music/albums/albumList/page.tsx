@@ -136,7 +136,6 @@ const AlbumList = () => {
           type={messageType}
           errors={errors}
           onClose={() => setMessage('')} />
-      <Breadcrumb />
       <div className="header-row">
         <Breadcrumb />
         <HelpButton screenName="Album List" />
