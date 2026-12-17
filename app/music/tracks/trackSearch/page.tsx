@@ -8,6 +8,7 @@ import { mergeTracks } from '@/actions/music/track-action'
 import { Breadcrumb } from '@/components/Breadcrumb'
 import ConfirmModal from '@/components/ConfirmModal'
 import MessageBanner from '@/components/MessageBanner'
+import { HelpButton } from '@/components/parts/HelpButton'
 import { useConfirmModal } from '@/contexts/ConfirmModalContext'
 import { useMessage } from '@/contexts/MessageContext'
 import { useCustomBack } from '@/utils/navigationUtils'
@@ -188,7 +189,10 @@ const TrackSearch = () => {
           type={messageType}
           errors={errors}
           onClose={() => setMessage('')} />
-      <Breadcrumb />
+      <div className="header-row">
+        <Breadcrumb />
+        <HelpButton screenName="Track Search" />
+      </div>
       <h2 className="header-title">Track Search</h2>
       <div>
         <div className="div-input-row">

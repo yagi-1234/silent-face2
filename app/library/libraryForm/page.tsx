@@ -11,6 +11,7 @@ import HiddenPanel from '@/components/HiddenPanel'
 import MessageBanner from '@/components/MessageBanner'
 import Modal from '@/components/Modal'
 import PartialDateInput from '@/components/PartialDateInput'
+import { HelpButton } from '@/components/parts/HelpButton'
 import { TaskContentForm } from '@/components/TaskContentForm'
 import { useConfirmModal } from '@/contexts/ConfirmModalContext'
 import { useHistory } from '@/contexts/HistoryContext'
@@ -127,7 +128,10 @@ const LibraryForm = () => {
           type={messageType}
           errors={errors}
           onClose={() => setMessage('')} />
-      <Breadcrumb />
+      <div className="header-row">
+        <Breadcrumb />
+        <HelpButton screenName="Library Form" />
+      </div>
       <h2 className="header-title">{CodeTaskType[item.library_type]} Form</h2>
       <p className="timestamp">{item.item_id ? "last updated at: " + formatDateTime(item.updated_at, 'yyyy/MM/dd HH:mm') + " (" + item.updated_count + ")" : '(Not registered)'}</p>
       <div>

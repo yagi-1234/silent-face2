@@ -7,11 +7,11 @@ import { useRouter, usePathname, useSearchParams } from 'next/navigation'
 import { fetchExercises } from '@/actions/health/exercise-action'
 import { Breadcrumb } from '@/components/Breadcrumb'
 import ConfirmModal from '@/components/ConfirmModal'
-import HiddenPanel from '@/components/HiddenPanel'
 import { useHistory } from '@/contexts/HistoryContext'
 import MessageBanner from '@/components/MessageBanner'
 import Modal from '@/components/Modal'
 import { ExerciseForm } from '@/components/form/ExerciseForm'
+import { HelpButton } from '@/components/parts/HelpButton'
 import { useConfirmModal } from '@/contexts/ConfirmModalContext'
 import PartialDateInput from '@/components/PartialDateInput'
 import { useCodes } from '@/contexts/MasterContext'
@@ -104,7 +104,10 @@ const EatingList = () => {
 
   return (
     <div className="root-panel">
-      <Breadcrumb />
+      <div className="header-row">
+        <Breadcrumb />
+        <HelpButton screenName="Exercise List" />
+      </div>
       <h2 className="header-title">Exercises</h2>
       <MessageBanner
           message={message}

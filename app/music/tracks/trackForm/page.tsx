@@ -8,8 +8,11 @@ import { fetchArtist } from '@/actions/music/artist-action'
 import { fetchAlbum, fetchArtistAlbums } from '@/actions/music/album-action'
 import { fetchTrack, fetchTracksByAlbumId, fetchTrackByTrackNo, mergeTrack, isTrackEdited, validateTrack } from '@/actions/music/track-action'
 import { Breadcrumb } from '@/components/Breadcrumb'
+import ComboBoxWithInput from '@/components/ComboBoxWithInput'
+import { ComboBoxOption } from '@/components/ComboBoxWithInput'
 import ConfirmModal from '@/components/ConfirmModal'
 import { removeErrorKey } from '@/components/form-error'
+import { HelpButton } from '@/components/parts/HelpButton'
 import HiddenPanel from '@/components/HiddenPanel'
 import MessageBanner from '@/components/MessageBanner'
 import PartialDateInput from '@/components/PartialDateInput'
@@ -21,8 +24,6 @@ import { TrackView, initialTrack } from '@/types/music/track-types'
 import { formatDateTime } from '@/utils/dateFormat'
 import { useCustomBack } from '@/utils/navigationUtils'
 import { removeArticle, convertToRome, toLowerCase } from '@/utils/stringUtils'
-import ComboBoxWithInput from '@/components/ComboBoxWithInput'
-import { ComboBoxOption } from '@/components/ComboBoxWithInput'
 
 const Page = () => {
   return (
@@ -254,10 +255,16 @@ const TrackForm = () => {
           type={messageType}
           errors={errors}
           onClose={() => setMessage('')} />
-      <Breadcrumb
-          edited={isTrackEdited(originalTrack, track)} />
-      <h2 className="header-title">Track Form</h2>
-      <p className="timestamp">{track.track_id ? "last updated at: " + formatDateTime(track.updated_at, 'yyyy/MM/dd HH:mm') + " (" + track.updated_count + ")" : '(Not registered)'}</p>
+      <div className="header-row">
+        <Breadcrumb
+            edited={isTrackEdited(originalTrack, track)} />
+        <HelpButton
+            screenName="Track Form" />
+      </div>
+      <div className="header-row">
+        <h2 className="header-title">Track Form</h2>
+        <p className="timestamp">{track.track_id ? "last updated at: " + formatDateTime(track.updated_at, 'yyyy/MM/dd HH:mm') + " (" + track.updated_count + ")" : '(Not registered)'}</p>
+      </div>
       <div>
         <div className="div-input-row">
           <label htmlFor="artist_name_1" className="label-fixed input-label">Artist Name</label>

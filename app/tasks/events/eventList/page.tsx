@@ -12,6 +12,7 @@ import MessageBanner from '@/components/MessageBanner'
 import { useConfirmModal } from '@/contexts/ConfirmModalContext'
 import { useHistory } from '@/contexts/HistoryContext'
 import { useMessage } from '@/contexts/MessageContext'
+import { HelpButton } from '@/components/parts/HelpButton'
 import { checkUser } from '@/contexts/RooterContext'
 import FullCalendar from '@fullcalendar/react'
 import dayGridPlugin from '@fullcalendar/daygrid'
@@ -160,7 +161,10 @@ const EventList = () => {
           type={messageType}
           errors={errors}
           onClose={() => setMessage('')} />
-      <Breadcrumb />
+      <div className="header-row">
+        <Breadcrumb />
+        <HelpButton screenName="Event List" />
+      </div>
       <h2 className="header-title">{"Event" + (inEventType === "01" ? " (Live)" : "")}</h2>
       <div className="block sm:hidden">
         <div>

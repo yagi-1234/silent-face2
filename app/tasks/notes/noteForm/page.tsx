@@ -9,6 +9,7 @@ import { Breadcrumb } from '@/components/Breadcrumb'
 import ConfirmModal from '@/components/ConfirmModal'
 import HiddenPanel from '@/components/HiddenPanel'
 import MessageBanner from '@/components/MessageBanner'
+import { HelpButton } from '@/components/parts/HelpButton'
 import { useConfirmModal } from '@/contexts/ConfirmModalContext'
 import { useMessage } from '@/contexts/MessageContext'
 import { checkUser } from '@/contexts/RooterContext'
@@ -135,7 +136,10 @@ const NoteForm = () => {
           type={messageType}
           errors={errors}
           onClose={() => setMessage('')} />
-      <Breadcrumb />
+      <div className="header-row">
+        <Breadcrumb />
+        <HelpButton screenName="Note Form" />
+      </div>
       <h2 className="header-title">Note Form</h2>
       <div className="flex justify-end gap-2">
         <p className="timestamp">{note.note_id ? "last updated at: " + formatDateTime(note.updated_at, 'yyyy/MM/dd HH:mm') + " (" + note.updated_count + ")" : '(Not registered)'}</p>

@@ -9,6 +9,7 @@ import { checkUser } from '@/contexts/RooterContext'
 import { Breadcrumb } from '@/components/Breadcrumb'
 import Modal from '@/components/Modal'
 import PagingControl from '@/components/PagingControl'
+import { HelpButton } from '@/components/parts/HelpButton'
 import { ItDicsView, initialItDics, ItDicCondition, initialItDicCondition } from '@/types/study/study-types'
 import { useCustomBack } from '@/utils/navigationUtils'
 
@@ -79,7 +80,10 @@ const ItStudies = () => {
 
   return (
     <div className="root-panel">
-      <Breadcrumb />
+      <div className="header-row">
+        <Breadcrumb />
+        <HelpButton screenName="IT Studies" />
+      </div>
       <h2 className="header-title">IT Studies</h2>
       <div className="block sm:hidden">
         <div>

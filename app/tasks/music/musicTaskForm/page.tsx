@@ -8,9 +8,9 @@ import { fetchMusicTask, mergeMusicTask, isMusicTaskEdited } from '@/actions/tas
 import { Breadcrumb } from '@/components/Breadcrumb'
 import ConfirmModal from '@/components/ConfirmModal'
 import HiddenPanel from '@/components/HiddenPanel'
-import { LogoffButton } from '@/components/LogoffButton'
 import MessageBanner from '@/components/MessageBanner'
 import PartialDateInput from '@/components/PartialDateInput'
+import { HelpButton } from '@/components/parts/HelpButton'
 import { useConfirmModal } from '@/contexts/ConfirmModalContext'
 import { useMessage } from '@/contexts/MessageContext'
 import { checkUser } from '@/contexts/RooterContext'
@@ -132,8 +132,11 @@ const MusicTaskForm = () => {
           type={messageType}
           errors={errors}
           onClose={() => setMessage('')} />
-      <Breadcrumb
-          edited={isMusicTaskEdited(originalTask, task)} />
+      <div className="header-row">
+        <Breadcrumb
+            edited={isMusicTaskEdited(originalTask, task)} />
+        <HelpButton screenName="Music Task Form" />
+      </div>
       <h2 className="header-title">Task Form (Music)</h2>
       <p className="timestamp">
         {task.task_sub_id ? "last updated at: " + formatDateTime(task.updated_at, 'yyyy/MM/dd HH:mm') + " (" + task.updated_count + ")" : '(Not registered)'}

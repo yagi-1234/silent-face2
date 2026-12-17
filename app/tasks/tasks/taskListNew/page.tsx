@@ -8,6 +8,7 @@ import { fetchTasksNew, fetchTaskContents, fetchTaskHistories } from '@/actions/
 import { Breadcrumb } from '@/components/Breadcrumb'
 import ConfirmModal from '@/components/ConfirmModal'
 import MessageBanner from '@/components/MessageBanner'
+import { HelpButton } from '@/components/parts/HelpButton'
 import { TaskForm } from '@/components/TaskForm'
 import { TaskContentForm } from '@/components/TaskContentForm'
 import { TaskHistoryForm } from '@/components/TaskHistoryForm'
@@ -136,8 +137,9 @@ const TaskList = () => {
 
   return (
     <div className="root-panel">
-      <div className="flex justify-between">
+      <div className="header-row">
         <Breadcrumb />
+        <HelpButton screenName="Task List" />
       </div>
       <h2 className="header-title">Tasks</h2>
       <MessageBanner

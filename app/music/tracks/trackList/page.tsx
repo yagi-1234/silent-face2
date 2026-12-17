@@ -12,6 +12,7 @@ import HiddenPanel from '@/components/HiddenPanel'
 import SelectButton from '@/components/SelectButton'
 import { useHistory } from '@/contexts/HistoryContext'
 import MessageBanner from '@/components/MessageBanner'
+import { HelpButton } from '@/components/parts/HelpButton'
 import { ToggleButton } from '@/components/ToggleButton'
 import { useMessage } from '@/contexts/MessageContext'
 import { checkUser } from '@/contexts/RooterContext'
@@ -151,7 +152,10 @@ const TrackList = () => {
           <Cog className="icon-loading" />
         </div>
       )}
-      <Breadcrumb />
+      <div className="header-row">
+        <Breadcrumb />
+        <HelpButton screenName="Track List" />
+      </div>
       <h2 className="header-title">Track List</h2>
       <MessageBanner
           message={message}

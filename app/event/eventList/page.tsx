@@ -8,6 +8,7 @@ import { fetchEvents2 } from '@/actions/tasks/event-action'
 import { Breadcrumb } from '@/components/Breadcrumb'
 import CustomCalendar from '@/components/CustomCalendar'
 import MessageBanner from '@/components/MessageBanner'
+import { HelpButton } from '@/components/parts/HelpButton'
 import { useHistory } from '@/contexts/HistoryContext'
 import { useMessage } from '@/contexts/MessageContext'
 import { checkUser } from '@/contexts/RooterContext'
@@ -87,7 +88,10 @@ const EventList = () => {
           type={messageType}
           errors={errors}
           onClose={() => setMessage('')} />
-      <Breadcrumb />
+      <div className="header-row">
+        <Breadcrumb />
+        <HelpButton screenName="Event List" />
+      </div>
       <h2 className="header-title">{"Events" + (inEventType === "01" ? " (Live)" : "")}</h2>
       <div className="mx-auto max-w-6xl p-4">
         <CustomCalendar

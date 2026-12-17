@@ -14,6 +14,7 @@ import { EllipsisAndTooltip } from '@/components/EllipsisAndTooltip'
 import HiddenPanel from '@/components/HiddenPanel'
 import MessageBanner from '@/components/MessageBanner'
 import Modal from '@/components/Modal'
+import { HelpButton } from '@/components/parts/HelpButton'
 import { useConfirmModal } from '@/contexts/ConfirmModalContext'
 import { useMessage } from '@/contexts/MessageContext'
 import { checkUser } from '@/contexts/RooterContext'
@@ -238,7 +239,10 @@ const PlaylistTrackList = () => {
           type={messageType}
           errors={errors}
           onClose={() => setMessage('')} />
-      <Breadcrumb />
+      <div className="header-row">
+        <Breadcrumb />
+        <HelpButton screenName="Playlist Track List" />
+      </div>
       <h2 className="header-title">PlaylistTracks</h2>
       <div>
         <div className="div-input-row">

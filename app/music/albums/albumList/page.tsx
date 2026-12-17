@@ -11,6 +11,7 @@ import { EllipsisAndTooltip } from '@/components/EllipsisAndTooltip'
 import HiddenPanel from '@/components/HiddenPanel'
 import { useHistory } from '@/contexts/HistoryContext'
 import MessageBanner from '@/components/MessageBanner'
+import { HelpButton } from '@/components/parts/HelpButton'
 import { ToggleButton } from '@/components/ToggleButton'
 import { useMessage } from '@/contexts/MessageContext'
 import { checkUser } from '@/contexts/RooterContext'
@@ -136,7 +137,10 @@ const AlbumList = () => {
           errors={errors}
           onClose={() => setMessage('')} />
       <Breadcrumb />
-      <h2 className="header-title">Album List</h2>
+      <div className="header-row">
+        <Breadcrumb />
+        <HelpButton screenName="Album List" />
+      </div>
       <div>
         <div className="hidden sm:block">
           <div className="div-input-row">

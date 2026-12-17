@@ -5,6 +5,7 @@ import { ArrowLeft } from 'lucide-react'
 
 import { fetchCountings, test111 } from '@/actions/data/data-action'
 import { Breadcrumb } from '@/components/Breadcrumb'
+import { HelpButton } from '@/components/parts/HelpButton'
 import { checkUser } from '@/contexts/RooterContext'
 import { useCustomBack } from '@/utils/navigationUtils'
 import type { CountingView } from '@/types/data/counting-types'
@@ -43,7 +44,10 @@ const Countings = () => {
 
   return (
     <div className="root-panel">
-      <Breadcrumb />
+      <div className="header-row">
+        <Breadcrumb />
+        <HelpButton screenName="Countings" />
+      </div>
       <h2 className="header-title">Countings</h2>
       <div>
         {countings.map((counting) => (

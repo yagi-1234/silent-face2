@@ -4,6 +4,7 @@ import { Suspense, useEffect, useState } from 'react'
 
 import { fetchBatchLogs } from '@/actions/information/batch-actions'
 import { Breadcrumb } from '@/components/Breadcrumb'
+import { HelpButton } from '@/components/parts/HelpButton'
 import { checkUser } from '@/contexts/RooterContext'
 import type { BatchLogsView } from '@/types/information/batch-types'
 import { formatDateTime } from '@/utils/dateFormat'
@@ -37,7 +38,10 @@ const BatchMonitor = () => {
 
   return (
     <div className="root-panel">
-      <Breadcrumb />
+      <div className="header-row">
+        <Breadcrumb />
+        <HelpButton screenName="Batch Monitor" />
+      </div>
       <h2 className="header-title">Batch Monitor</h2>
       <div className="border-y divide-y">
         {batchLogs.map((batchLog, index) => (

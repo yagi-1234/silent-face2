@@ -7,9 +7,9 @@ import { useRouter, usePathname, useSearchParams } from 'next/navigation'
 import { fetchEatings, mergeEating } from '@/actions/health/eating-action'
 import { Breadcrumb } from '@/components/Breadcrumb'
 import ConfirmModal from '@/components/ConfirmModal'
-import HiddenPanel from '@/components/HiddenPanel'
 import { useHistory } from '@/contexts/HistoryContext'
 import MessageBanner from '@/components/MessageBanner'
+import { HelpButton } from '@/components/parts/HelpButton'
 import { useConfirmModal } from '@/contexts/ConfirmModalContext'
 import { useMessage } from '@/contexts/MessageContext'
 import { checkUser } from '@/contexts/RooterContext'
@@ -77,7 +77,10 @@ const EatingList = () => {
 
   return (
     <div className="root-panel">
-      <Breadcrumb />
+      <div className="header-row">
+        <Breadcrumb />
+        <HelpButton screenName="Eating List" />
+      </div>
       <h2 className="header-title">Eating List</h2>
       <MessageBanner
           message={message}

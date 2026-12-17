@@ -13,6 +13,7 @@ import { removeErrorKey } from '@/components/form-error'
 import Modal from '@/components/Modal'
 import HiddenPanel from '@/components/HiddenPanel'
 import MessageBanner from '@/components/MessageBanner'
+import { HelpButton } from '@/components/parts/HelpButton'
 import RegionList from '@/components/ReigonList'
 import { useConfirmModal } from '@/contexts/ConfirmModalContext'
 import { useCodes } from '@/contexts/MasterContext'
@@ -196,8 +197,11 @@ const ArtistForm = () => {
           type={messageType}
           errors={errors}
           onClose={() => setMessage('')} />
-      <Breadcrumb
-          edited={isArtistEdited(originalArtist, artist)} />
+      <div className="header-row">
+        <Breadcrumb
+            edited={isArtistEdited(originalArtist, artist)} />
+        <HelpButton screenName="Artist Form" />
+      </div>
       <h2 className="header-title">Artist Form</h2>
       <p className="timestamp">{artist.artist_id ? "last updated at: " + formatDateTime(artist.updated_at, 'yyyy/MM/dd HH:mm') + " (" + artist.updated_count + ")" : '(Not registered)'}</p>
       <div>

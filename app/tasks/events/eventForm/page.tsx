@@ -10,6 +10,7 @@ import ConfirmModal from '@/components/ConfirmModal'
 import HiddenPanel from '@/components/HiddenPanel'
 import MessageBanner from '@/components/MessageBanner'
 import PartialDateInput from '@/components/PartialDateInput'
+import { HelpButton } from '@/components/parts/HelpButton'
 import { useConfirmModal } from '@/contexts/ConfirmModalContext'
 import { useMessage } from '@/contexts/MessageContext'
 import { checkUser } from '@/contexts/RooterContext'
@@ -99,7 +100,10 @@ const EventForm = () => {
           type={messageType}
           errors={errors}
           onClose={() => setMessage('')} />
-      <Breadcrumb />
+      <div className="header-row">
+        <Breadcrumb />
+        <HelpButton screenName="Event Form" />
+      </div>
       <h2 className="header-title">Event Form</h2>
       <p className="timestamp">{event.event_id ? "last updated at: " + formatDateTime(event.updated_at, 'yyyy/MM/dd HH:mm') + " (" + event.updated_count + ")" : '(Not registered)'}</p>
       <div>

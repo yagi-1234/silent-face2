@@ -11,6 +11,7 @@ import HiddenPanel from '@/components/HiddenPanel'
 import { useHistory } from '@/contexts/HistoryContext'
 import MessageBanner from '@/components/MessageBanner'
 import { useMessage } from '@/contexts/MessageContext'
+import { HelpButton } from '@/components/parts/HelpButton'
 import { checkUser } from '@/contexts/RooterContext'
 import { NoteView } from '@/types/tasks/note-typtes'
 import { formatDateTime } from '@/utils/dateFormat'
@@ -66,7 +67,10 @@ const NoteList = () => {
 
   return (
     <div className="root-panel">
-      <Breadcrumb />
+      <div className="header-row">
+        <Breadcrumb />
+        <HelpButton screenName="Note List" />
+      </div>
       <h2 className="header-title">Notes</h2>
       <MessageBanner
           message={message}

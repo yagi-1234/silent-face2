@@ -2,16 +2,12 @@
 
 import { Suspense, useEffect, useState } from 'react'
 import { ArrowLeft, Check, Menu, Plus } from 'lucide-react'
-import { useRouter, usePathname, useSearchParams } from 'next/navigation'
 
 import { fetchCodeNames, fetchCodes, insertCode, mergeCodes } from '@/actions/master/master-action'
 import { Breadcrumb } from '@/components/Breadcrumb'
 import ConfirmModal from '@/components/ConfirmModal'
-import HiddenPanel from '@/components/HiddenPanel'
-import { useHistory } from '@/contexts/HistoryContext'
 import MessageBanner from '@/components/MessageBanner'
-import { ToggleButton } from '@/components/ToggleButton'
-import { Tooltip, TooltipProvider, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip'
+import { HelpButton } from '@/components/parts/HelpButton'
 import { useConfirmModal } from '@/contexts/ConfirmModalContext'
 import { useMessage } from '@/contexts/MessageContext'
 import { checkUser } from '@/contexts/RooterContext'
@@ -19,9 +15,7 @@ import { DndContext, closestCenter, DragEndEvent } from '@dnd-kit/core'
 import { arrayMove, SortableContext, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
 import { CodeView, initialCode, TaskTypeView, initialTaskType } from '@/types/master/master-types'
-import { formatDateTime } from '@/utils/dateFormat'
 import { useCustomBack } from '@/utils/navigationUtils'
-import { ellipsis, isEllipsed } from '@/utils/viewUtils'
 
 const Page = () => {
   return (
@@ -135,7 +129,10 @@ const MasterList = () => {
           type={messageType}
           errors={errors}
           onClose={() => setMessage('')} />
-      <Breadcrumb />
+      <div className="header-row">
+        <Breadcrumb />
+        <HelpButton screenName="Master List" />
+      </div>
       <h2 className="header-title">Master List</h2>
       <div className="div-input-row">
         <span>

@@ -13,9 +13,10 @@ import ConfirmModal from '@/components/ConfirmModal'
 import { AiPromptForm } from '@/components/form/AiPromptForm'
 import { removeErrorKey } from '@/components/form-error'
 import HiddenPanel from '@/components/HiddenPanel'
+import MessageBanner from '@/components/MessageBanner'
 import Modal from '@/components/Modal'
 import PartialDateInput from '@/components/PartialDateInput'
-import MessageBanner from '@/components/MessageBanner'
+import { HelpButton } from '@/components/parts/HelpButton'
 import { useConfirmModal } from '@/contexts/ConfirmModalContext'
 import { useHistory } from '@/contexts/HistoryContext'
 import { useMessage } from '@/contexts/MessageContext'
@@ -231,8 +232,11 @@ const AlbumList = () => {
           type={messageType}
           errors={errors}
           onClose={() => setMessage('')} />
-      <Breadcrumb
-          edited={isAlbumEdited(originalAlbum, album)} />
+       <div className="header-row">
+        <Breadcrumb
+            edited={isAlbumEdited(originalAlbum, album)} />
+        <HelpButton screenName="Album Form" />
+      </div>
       <h2 className="header-title">Album Form</h2>
       <p className="timestamp">{album.album_id ? "last updated at: " + formatDateTime(album.updated_at, 'yyyy/MM/dd HH:mm') + " (" + album.updated_count + ")" : '(Not registered)'}</p>
       <div>

@@ -6,18 +6,10 @@ import { useRouter, usePathname, useSearchParams } from 'next/navigation'
 
 import { fetchReleases } from '@/actions/information/information-action'
 import { Breadcrumb } from '@/components/Breadcrumb'
-import ConfirmModal from '@/components/ConfirmModal'
-import HiddenPanel from '@/components/HiddenPanel'
-import { useHistory } from '@/contexts/HistoryContext'
-import MessageBanner from '@/components/MessageBanner'
-import { ToggleButton } from '@/components/ToggleButton'
-import { Tooltip, TooltipProvider, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip'
-import { useMessage } from '@/contexts/MessageContext'
+import { HelpButton } from '@/components/parts/HelpButton'
 import { checkUser } from '@/contexts/RooterContext'
 import { ReleaseView } from '@/types/information/information-types'
 import { formatDateTime } from '@/utils/dateFormat'
-import { useCustomBack } from '@/utils/navigationUtils'
-import { ellipsis, isEllipsed } from '@/utils/viewUtils'
 
 const Page = () => {
   return (
@@ -48,7 +40,10 @@ const ReleaseList = () => {
 
   return (
     <div className="root-panel">
-      <Breadcrumb />
+      <div className="header-row">
+        <Breadcrumb />
+        <HelpButton screenName="Release List" />
+      </div>
       <h2 className="header-title">Release List</h2>
       <div className="border-y divide-y">
         {releases.map(release => (

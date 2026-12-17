@@ -258,6 +258,9 @@ button {
   .input-check-label input {
     @apply w-5 h-5
   }
+  .header-row {
+    @apply flex justify-between items-center
+  }
   .footer-area {
     @apply sticky bottom-0 bg-white border-t p-2
   }

@@ -8,6 +8,7 @@ import { fetchWeights } from '@/actions/health/health-action'
 import { Breadcrumb } from '@/components/Breadcrumb'
 import CustomCalendar from '@/components/CustomCalendar'
 import PartialDateInput from '@/components/PartialDateInput'
+import { HelpButton } from '@/components/parts/HelpButton'
 import { useHistory } from '@/contexts/HistoryContext'
 import { checkUser } from '@/contexts/RooterContext'
 import { WeightView, WeightCondition, initialWeightCondition } from '@/types/health/health-types'
@@ -111,7 +112,10 @@ const HealthList = () => {
 
   return (
     <div className="root-panel">
-      <Breadcrumb />
+      <div className="header-row">
+        <Breadcrumb />
+        <HelpButton screenName="Health List" />
+      </div>
       <h2 className="header-title">Health List</h2>
       <div>
         <div className="hidden sm:block">

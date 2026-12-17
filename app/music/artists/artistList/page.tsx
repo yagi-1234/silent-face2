@@ -9,6 +9,7 @@ import { Breadcrumb } from '@/components/Breadcrumb'
 import ConfirmModal from '@/components/ConfirmModal'
 import HiddenPanel from '@/components/HiddenPanel'
 import MessageBanner from '@/components/MessageBanner'
+import { HelpButton } from '@/components/parts/HelpButton'
 import { ToggleButton } from '@/components/ToggleButton'
 import { useCodes } from '@/contexts/MasterContext'
 import { useHistory } from '@/contexts/HistoryContext'
@@ -153,7 +154,10 @@ const ArtistList = () => {
           type={messageType}
           errors={errors}
           onClose={() => setMessage('')} />
-      <Breadcrumb />
+      <div className="header-row">
+        <Breadcrumb />
+        <HelpButton screenName="Artist List" />
+      </div>
       <h2 className="header-title">Artist List</h2>
       <div>
         <div className="hidden sm:block">

@@ -15,6 +15,7 @@ import { useHistory } from '@/contexts/HistoryContext'
 import { TrackSimpleForm } from '@/components/form/TrackSimpleForm'
 import MessageBanner from '@/components/MessageBanner'
 import Modal from '@/components/Modal'
+import { HelpButton } from '@/components/parts/HelpButton'
 import { useConfirmModal } from '@/contexts/ConfirmModalContext'
 import { useMessage } from '@/contexts/MessageContext'
 import { checkUser } from '@/contexts/RooterContext'
@@ -247,7 +248,10 @@ const LiveTrackList = () => {
 
   return (
     <div className="root-panel">
-      <Breadcrumb />
+      <div className="header-row">
+        <Breadcrumb />
+        <HelpButton screenName="Live Track List" />
+      </div>
       <h2 className="header-title">Live Track List</h2>
       <MessageBanner
           message={message}

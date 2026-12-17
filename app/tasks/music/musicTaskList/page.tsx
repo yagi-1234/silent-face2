@@ -12,6 +12,7 @@ import MessageBanner from '@/components/MessageBanner'
 import { useConfirmModal } from '@/contexts/ConfirmModalContext'
 import { useHistory } from '@/contexts/HistoryContext'
 import { useMessage } from '@/contexts/MessageContext'
+import { HelpButton } from '@/components/parts/HelpButton'
 import { checkUser } from '@/contexts/RooterContext'
 import { useCustomBack } from '@/utils/navigationUtils'
 import { MusicTask, MusicTaskCondition, initialMusicTaskCondition } from '@/types/tasks/task-types'
@@ -126,7 +127,10 @@ const MusicTaskList = () => {
           type={messageType}
           errors={errors}
           onClose={() => setMessage('')} />
-      <Breadcrumb />
+      <div className="header-row">
+        <Breadcrumb />
+        <HelpButton screenName="Music Task List" />
+      </div>
       <h2 className="header-title">Task List (Music)</h2>
       <div>
         <div className="div-input-row">
